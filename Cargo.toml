@@ -1,5 +1,5 @@
 [package]
-name = "wasm32v1-none-wgpu"
+name = "wgpu_examples"
 version = "0.1.0"
 edition = "2024"
 
@@ -16,14 +16,29 @@ wgpu = { version = "30.0.0", default-features = false, features = [
 ] }
 talc = "5.0.4"
 spinning_top = "0.3.0"
+log = "0.4"
+web-time = { version = "1.1.0", default-features = false }
+bytemuck = { version = "1.22", features = [
+    "extern_crate_alloc",
+    "min_const_generics",
+] }
+glam = { version = "0.33.0", default-features = false, features = ["nostd-libm", "bytemuck"] }
+half = { version = "2.5", default-features = false }
+num-traits = { version = "0.2.16", default-features = false, features = ["libm"] }
+rand = { version = "0.10.2", default-features = false }
+noise =  { version = "0.9.0", default-features = false }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 pollster = "0.4"
+env_logger = { version = "0.11", default-features = false }
+png = "0.18"
 
 [target.'cfg(target_family = "wasm")'.dependencies]
 js-sys = { version = "0.3.85", default-features = false }
+web-sys = { version = "0.3.85", default-features = false, features = ["CanvasRenderingContext2d", "Location"] }
 wasm-bindgen = { version = "0.2.108", default-features = false }
 wasm-bindgen-futures = { version = "0.4.58", default-features = false }
+console_log = { version = "1.1.0", features = ["color"] }
 
 [build-dependencies]
 cfg_aliases = "0.2.1"
@@ -32,3 +47,4 @@ cfg_aliases = "0.2.1"
 winit = { git = "https://github.com/bushrat011899/winit", branch = "no_std" }
 web-time = { git = "https://github.com/daxpedda/web-time" }
 wgpu = { git = "https://github.com/bushrat011899/wgpu", branch = "wgpu_no_std" }
+noise = { git = "https://github.com/bushrat011899/noise-rs", branch = "no_std" }
